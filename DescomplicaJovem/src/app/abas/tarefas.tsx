@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { AppHeader } from '@/components/app-header';
 import type { ColorRole } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { createListPageStyles } from '@/styles/list-pages';
@@ -77,12 +78,7 @@ export default function TarefasScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
         {/* ── HEADER ─────────────────────────────────────────────── */}
-        <View style={styles.header}>
-          <Text style={styles.logoText}>descomplica <Text style={styles.logoDot}>·</Text></Text>
-          <View style={styles.langBadge}>
-            <Text style={styles.langText}>Portugal</Text>
-          </View>
-        </View>
+        <AppHeader />
 
         {/* ── TÍTULO ─────────────────────────────────────────────── */}
         <Text style={styles.pageTitle}>Tarefas</Text>

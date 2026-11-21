@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { AppHeader } from '@/components/app-header';
 import { useTheme } from '@/hooks/use-theme';
 import { createHomeStyles } from '@/styles/home';
 
@@ -27,16 +28,7 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* ── HEADER ───────────────────────────────────────────────── */}
-        <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <Text style={styles.logoText}>
-              descomplica <Text style={styles.logoDot}>·</Text>
-            </Text>
-          </View>
-          <TouchableOpacity style={styles.langBadge}>
-            <Text style={styles.langText}>Portugal</Text>
-          </TouchableOpacity>
-        </View>
+        <AppHeader />
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
         <Text style={styles.heroLabel}>SEU PRÓXIMO PASSO</Text>

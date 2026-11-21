@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { AppHeader } from '@/components/app-header';
 import type { ColorRole } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { createCategoryStyles } from '@/styles/category';
@@ -19,6 +20,7 @@ export function CategoryInfoScreen({ title, description, colorRole }: CategoryIn
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
+        <AppHeader />
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.description}>{description}</Text>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>

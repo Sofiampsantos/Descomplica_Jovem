@@ -1,11 +1,288 @@
-import { CategoryInfoScreen } from '@/components/category-info-screen';
+import React, { useState } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { AppHeader } from '@/components/app-header';
+
+interface TopicoEducacao {
+  id: string;
+  titulo: string;
+  resumo: string;
+  oQueE: string;
+  passosIniciais: string[];
+}
+
+const TOPICOS_EDUCACAO: TopicoEducacao[] = [
+  {
+    id: 'acesso-superior',
+    titulo: 'Acesso ao ensino superior',
+    resumo: 'Concursos, fases de candidatura, médias e acesso.',
+    oQueE:
+      'Processo de candidatura aos cursos de licenciatura e mestrado integrado nas instituições de ensino superior públicas e privadas.',
+    passosIniciais: [
+      'Verificar as provas de ingresso pedidas pelo curso pretendido.',
+      'Acompanhar os prazos e fases do Concurso Nacional de Acesso (CNA) ou concursos locais.',
+      'Confirmar a nota de candidatura e prioridades de opção.',
+    ],
+  },
+  {
+    id: 'bolsa-dges',
+    titulo: 'Bolsa de estudo (DGES)',
+    resumo: 'Apoio financeiro para estudantes do ensino superior.',
+    oQueE:
+      'Prestação pecuniária anual atribuída para comparticipar nos custos de frequência de um curso do ensino superior.',
+    passosIniciais: [
+      'Reunir os dados do agregado familiar e rendimentos.',
+      'Submeter a candidatura online na plataforma da DGES dentro do prazo.',
+      'Acompanhar o pedido e responder a eventuais notificações ou pedidos de documentos.',
+    ],
+  },
+  {
+    id: 'ficha-enes',
+    titulo: 'Ficha ENES',
+    resumo: 'Documento indispensável para candidatura ao ensino superior.',
+    oQueE:
+      'Comprovativo oficial com as classificações dos exames nacionais e das provas de ingresso necessárias à candidatura.',
+    passosIniciais: [
+      'Pedir a emissão da Ficha ENES na escola secundária onde realizaste os exames.',
+      'Confirmar se todas as provas de ingresso e classificações estão corretas.',
+      'Guardar o código/dados da ficha para usar na candidatura online.',
+    ],
+  },
+  {
+    id: 'maiores-23',
+    titulo: 'Exames para maior de 23',
+    resumo: 'Via de acesso para quem tem pelo menos 23 anos.',
+    oQueE:
+      'Concurso especial destinado a candidatos com idade igual ou superior a 23 anos que não possuam habilitação de acesso ao ensino superior.',
+    passosIniciais: [
+      'Confirmar a condição de idade (23 anos completos até ao final do ano anterior ao da candidatura).',
+      'Consultar os prazos e provas específicas definidas por cada instituição de ensino superior.',
+      'Preparar o currículo, entrevista e provas exigidas pela instituição.',
+    ],
+  },
+  {
+    id: 'exame-nacional',
+    titulo: 'Exame nacional',
+    resumo: 'Provas de conclusão do secundário e provas de ingresso.',
+    oQueE:
+      'Avaliações externas a nível nacional que servem para conclusão de disciplina (quando aplicável) e como prova de ingresso.',
+    passosIniciais: [
+      'Consultar o calendário de inscrições e de realização das provas.',
+      'Fazer a inscrição no prazo definido e verificar a disciplina e fase.',
+      'Levar documento de identificação e material permitido no dia da prova.',
+    ],
+  },
+  {
+    id: 'cet',
+    titulo: 'CET',
+    resumo: 'Cursos de Especialização Tecnológica (pós-secundários).',
+    oQueE:
+      'Formações pós-secundárias não superiores que conferem diploma de especialização tecnológica e preparam para o mercado de trabalho ou prosseguimento de estudos.',
+    passosIniciais: [
+      'Verificar os requisitos de ingresso (conclusão do ensino secundário ou habilitação legalmente equivalente).',
+      'Analisar o plano curricular e a componente de formação em contexto de trabalho (estágio).',
+      'Consultar as condições de acesso e eventuais créditos para cursos superiores.',
+    ],
+  },
+  {
+    id: 'acessos',
+    titulo: 'Acessos',
+    resumo: 'Regimes de acesso, contingentes e vias alternativas.',
+    oQueE:
+      'Conjunto de regras, regimes especiais e contingentes que definem como os estudantes podem ingressar em diferentes ofertas formativas.',
+    passosIniciais: [
+      'Identificar se te enquadras em regimes especiais, concursos especiais ou contingentes próprios.',
+      'Confirmar os documentos comprovativos exigidos para cada via.',
+      'Comparar prazos e critérios de seriação antes de te candidatares.',
+    ],
+  },
+];
 
 export default function EducacaoScreen() {
+  const router = useRouter();
+  const [topicoSelecionadoId, setTopicoSelecionadoId] = useState<string | null>(
+    TOPICOS_EDUCACAO[0].id
+  );
+
+  const toggleTopico = (id: string) => {
+    setTopicoSelecionadoId((atual) => (atual === id ? null : id));
+  };
+
   return (
-    <CategoryInfoScreen
-      title="📚 Educação"
-      description="Consulta aqui informações sobre o acesso ao ensino superior (DGES), candidaturas a bolsas de estudo e apoios escolares."
-      colorRole="primary"
-    />
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <AppHeader />
+        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+          <Text style={styles.backButtonText}>← Voltar ao Início</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.title}>📚 Educação</Text>
+        <Text style={styles.subtitle}>
+          Toca num tópico para ver o que é e os primeiros passos:
+        </Text>
+
+        <View style={styles.listContainer}>
+          {TOPICOS_EDUCACAO.map((topico, index) => {
+            const aberto = topicoSelecionadoId === topico.id;
+
+            return (
+              <View key={topico.id} style={styles.topicCard}>
+                <TouchableOpacity
+                  style={styles.topicHeader}
+                  onPress={() => toggleTopico(topico.id)}
+                  activeOpacity={0.75}
+                >
+                  <View style={styles.topicHeaderText}>
+                    <Text style={styles.topicIndex}>0{index + 1}</Text>
+                    <View style={styles.topicTitleGroup}>
+                      <Text style={styles.topicTitle}>{topico.titulo}</Text>
+                      <Text style={styles.topicResumo}>{topico.resumo}</Text>
+                    </View>
+                  </View>
+                  <Text style={styles.chevron}>{aberto ? '−' : '+'}</Text>
+                </TouchableOpacity>
+
+                {aberto && (
+                  <View style={styles.topicBody}>
+                    <Text style={styles.label}>O que é</Text>
+                    <Text style={styles.bodyText}>{topico.oQueE}</Text>
+
+                    <Text style={[styles.label, styles.stepsLabel]}>
+                      Primeiros passos
+                    </Text>
+                    {topico.passosIniciais.map((passo, i) => (
+                      <Text key={i} style={styles.stepItem}>
+                        • {passo}
+                      </Text>
+                    ))}
+                  </View>
+                )}
+              </View>
+            );
+          })}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f8f9fa',
+  },
+  scrollContent: {
+    padding: 20,
+    paddingBottom: 36,
+  },
+  backButton: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#e3f2fd',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+    marginBottom: 16,
+  },
+  backButtonText: {
+    color: '#1565c0',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#1a1a1a',
+    marginBottom: 6,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: '#555',
+    marginBottom: 20,
+  },
+  listContainer: {
+    gap: 12,
+  },
+  topicCard: {
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    overflow: 'hidden',
+  },
+  topicHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16,
+  },
+  topicHeaderText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    gap: 12,
+    paddingRight: 8,
+  },
+  topicIndex: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#1976d2',
+    backgroundColor: '#e3f2fd',
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+  },
+  topicTitleGroup: {
+    flex: 1,
+  },
+  topicTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1a1a1a',
+  },
+  topicResumo: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 2,
+  },
+  chevron: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#1976d2',
+  },
+  topicBody: {
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    paddingTop: 4,
+    borderTopWidth: 1,
+    borderTopColor: '#f1f5f9',
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#1976d2',
+    textTransform: 'uppercase',
+    marginTop: 10,
+    marginBottom: 4,
+  },
+  stepsLabel: {
+    marginTop: 12,
+  },
+  bodyText: {
+    fontSize: 14,
+    color: '#333',
+    lineHeight: 20,
+  },
+  stepItem: {
+    fontSize: 14,
+    color: '#333',
+    lineHeight: 20,
+    marginBottom: 4,
+  },
+});
