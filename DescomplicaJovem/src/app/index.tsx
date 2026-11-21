@@ -1,5 +1,5 @@
 import { Redirect } from 'expo-router';
 
 export default function IndexRoute() {
-  return <Redirect href="/abas/index" />;
+  return <Redirect href="/abas" />;
 }
