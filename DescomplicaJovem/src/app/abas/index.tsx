@@ -16,7 +16,6 @@ export default function HomeScreen() {
   const router = useRouter();
   const colors = useTheme();
   const styles = createHomeStyles(colors);
-  const [activeTab, setActiveTab] = useState<'inicio' | 'categorias' | 'favoritos' | 'tarefas'>('inicio');
   const [search, setSearch] = useState('');
 
   return (
