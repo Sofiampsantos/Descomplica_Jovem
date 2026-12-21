@@ -1,5 +1,7 @@
+// Componente reutilizável que mostra o título, descrição e botão de voltar de uma categoria
 import { CategoryInfoScreen } from '@/components/category-info-screen';
 
+// Página da categoria Apoios Sociais: apresenta a descrição da área com a cor de destaque "success" (verde)
 export default function ApoiosScreen() {
   return (
     <CategoryInfoScreen

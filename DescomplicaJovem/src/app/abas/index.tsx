@@ -1,3 +1,4 @@
+// Importação do React, componentes visuais do React Native, navegação e estilos da página inicial
 import React, { useState } from 'react';
 import {
   Text,
@@ -12,28 +13,33 @@ import { AppHeader } from '@/components/app-header';
 import { useTheme } from '@/hooks/use-theme';
 import { createHomeStyles } from '@/styles/home';
 
+// Ecrã principal da aplicação (Início): mostra pesquisa, categorias, guia em destaque e barra inferior
 export default function HomeScreen() {
+  // Ferramenta para mudar de ecrã, cores do tema atual e estilos desta página
   const router = useRouter();
   const colors = useTheme();
   const styles = createHomeStyles(colors);
+
+  // Estado que guarda o texto escrito na barra de pesquisa
   const [search, setSearch] = useState('');
 
   return (
+    // SafeAreaView garante que o conteúdo não fica por baixo da barra de estado/câmara do telemóvel
     <SafeAreaView style={styles.safe}>
-      {/* ── CONTEÚDO PRINCIPAL ─────────────────────────────────────── */}
+      {/* ── CONTEÚDO PRINCIPAL (área com scroll vertical) ──────────── */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* ── HEADER ───────────────────────────────────────────────── */}
+        {/* ── CABEÇALHO (logótipo "descomplica" e etiqueta "Portugal") ─ */}
         <AppHeader />
 
-        {/* ── HERO ─────────────────────────────────────────────────── */}
+        {/* ── SECÇÃO HERO (etiqueta superior e frase principal de boas-vindas) ─ */}
         <Text style={styles.heroLabel}>SEU PRÓXIMO PASSO</Text>
         <Text style={styles.heroTitle}>A vida adulta,{'\n'}sem complicar.</Text>
 
-        {/* ── BARRA DE PESQUISA ────────────────────────────────────── */}
+        {/* ── BARRA DE PESQUISA (caixa de texto com lupa para pesquisar) ─ */}
         <View style={styles.searchBar}>
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
@@ -45,14 +51,15 @@ export default function HomeScreen() {
           />
         </View>
 
-        {/* ── CATEGORIAS ───────────────────────────────────────────── */}
+        {/* ── CABEÇALHO DAS CATEGORIAS (título da secção e número de áreas) ─ */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Por onde começar?</Text>
           <Text style={styles.sectionCount}>4 áreas</Text>
         </View>
 
+        {/* ── GRELHA DE CATEGORIAS (4 cartões clicáveis organizados em 2 colunas) ─ */}
         <View style={styles.grid}>
-          {/* Educação */}
+          {/* Cartão Educação: abre o ecrã /abas/educacao */}
           <TouchableOpacity
             style={[styles.card, styles.cardPrimary]}
             activeOpacity={0.85}
@@ -66,7 +73,7 @@ export default function HomeScreen() {
             <Text style={[styles.cardDesc, { color: colors.primary }]}>Ensino superior e bolsas</Text>
           </TouchableOpacity>
 
-          {/* Apoios Sociais */}
+          {/* Cartão Apoios Sociais: abre o ecrã /abas/apoios */}
           <TouchableOpacity
             style={[styles.card, styles.cardSuccess]}
             activeOpacity={0.85}
@@ -80,7 +87,7 @@ export default function HomeScreen() {
             <Text style={[styles.cardDesc, { color: colors.success }]}>Abono e prova escolar</Text>
           </TouchableOpacity>
 
-          {/* Saúde */}
+          {/* Cartão Saúde: abre o ecrã /abas/saude */}
           <TouchableOpacity
             style={[styles.card, styles.cardSecondary]}
             activeOpacity={0.85}
@@ -94,7 +101,7 @@ export default function HomeScreen() {
             <Text style={[styles.cardDesc, { color: colors.secondary }]}>SNS e cuidados essenciais</Text>
           </TouchableOpacity>
 
-          {/* Cidadania */}
+          {/* Cartão Cidadania: abre o ecrã /abas/cidadania */}
           <TouchableOpacity
             style={[styles.card, styles.cardInfo]}
             activeOpacity={0.85}
@@ -109,20 +116,24 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* ── DESTAQUE ─────────────────────────────────────────────── */}
+        {/* ── SECÇÃO EM DESTAQUE (cartão roxo com guia recomendado e botão de favoritos) ─ */}
         <Text style={styles.sectionTitle2}>Um passo de cada vez</Text>
 
         <View style={styles.featuredCard}>
+          {/* Etiqueta do tipo de conteúdo */}
           <TouchableOpacity style={styles.featuredBadge} activeOpacity={0.8}>
             <Text style={styles.featuredBadgeText}>GUIA PASSO A PASSO</Text>
           </TouchableOpacity>
+          {/* Botão de marcador no canto superior direito */}
           <TouchableOpacity style={styles.bookmarkBtn} activeOpacity={0.8}>
             <Text style={styles.bookmarkIcon}>🔖</Text>
           </TouchableOpacity>
 
+          {/* Título e descrição do guia em destaque */}
           <Text style={styles.featuredTitle}>Ative sua{'\n'}Chave Móvel Digital</Text>
           <Text style={styles.featuredDesc}>O que ter em mãos e como fazer.</Text>
 
+          {/* Botão que leva o utilizador para a página de Cidadania */}
           <TouchableOpacity
             style={styles.featuredAction}
             activeOpacity={0.8}
@@ -133,23 +144,28 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
+        {/* Espaço extra no fundo para o scroll não ficar colado à barra inferior */}
         <View style={{ height: 24 }} />
       </ScrollView>
 
-      {/* ── BOTTOM NAV ───────────────────────────────────────────────── */}
+      {/* ── BARRA DE NAVEGAÇÃO INFERIOR (4 botões fixos no fundo do ecrã) ─ */}
       <View style={styles.bottomNav}>
+        {/* Aba atual: Início (marcada como ativa) */}
         <TouchableOpacity style={styles.navItem}>
           <Text style={[styles.navIcon, styles.navIconActive]}>🏠</Text>
           <Text style={[styles.navLabel, styles.navLabelActive]}>Início</Text>
         </TouchableOpacity>
+        {/* Botão Categorias */}
         <TouchableOpacity style={styles.navItem}>
           <Text style={styles.navIcon}>⊞</Text>
           <Text style={styles.navLabel}>Categorias</Text>
         </TouchableOpacity>
+        {/* Botão Favoritos: navega para /abas/favoritos */}
         <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/favoritos')}>
           <Text style={styles.navIcon}>🔖</Text>
           <Text style={styles.navLabel}>Favoritos</Text>
         </TouchableOpacity>
+        {/* Botão Tarefas: navega para /abas/tarefas */}
         <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/tarefas')}>
           <Text style={styles.navIcon}>📋</Text>
           <Text style={styles.navLabel}>Tarefas</Text>

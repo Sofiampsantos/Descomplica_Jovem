@@ -1,3 +1,4 @@
+// Importação do React, componentes visuais, navegação e cabeçalho da aplicação
 import React, { useState } from 'react';
 import {
   StyleSheet,
@@ -10,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AppHeader } from '@/components/app-header';
 
+// Estrutura de cada tópico de Educação (id, título, resumo, explicação e lista de passos)
 interface TopicoEducacao {
   id: string;
   titulo: string;
@@ -18,6 +20,7 @@ interface TopicoEducacao {
   passosIniciais: string[];
 }
 
+// Lista fixa com os 7 tópicos apresentados nesta página
 const TOPICOS_EDUCACAO: TopicoEducacao[] = [
   {
     id: 'acesso-superior',
@@ -105,35 +108,47 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
   },
 ];
 
+// Página de Educação: mostra uma lista de tópicos em acordeão (abrem e fecham ao tocar)
 export default function EducacaoScreen() {
   const router = useRouter();
+
+  // Estado que guarda o id do tópico atualmente aberto (começa com o primeiro aberto; null significa todos fechados)
   const [topicoSelecionadoId, setTopicoSelecionadoId] = useState<string | null>(
     TOPICOS_EDUCACAO[0].id
   );
 
+  // Função que abre o tópico clicado ou fecha-o se já estiver aberto
   const toggleTopico = (id: string) => {
     setTopicoSelecionadoId((atual) => (atual === id ? null : id));
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Área com scroll vertical para percorrer todos os tópicos */}
       <ScrollView contentContainerStyle={styles.scrollContent}>
+        {/* Cabeçalho da aplicação */}
         <AppHeader />
+
+        {/* Botão para regressar ao ecrã anterior */}
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>← Voltar ao Início</Text>
         </TouchableOpacity>
 
+        {/* Título e subtítulo explicativo da página */}
         <Text style={styles.title}>📚 Educação</Text>
         <Text style={styles.subtitle}>
           Toca num tópico para ver o que é e os primeiros passos:
         </Text>
 
+        {/* Lista de cartões de tópicos */}
         <View style={styles.listContainer}>
           {TOPICOS_EDUCACAO.map((topico, index) => {
+            // Verifica se este cartão é o que está aberto neste momento
             const aberto = topicoSelecionadoId === topico.id;
 
             return (
               <View key={topico.id} style={styles.topicCard}>
+                {/* Cabeçalho clicável do cartão: número (01, 02...), título, resumo e sinal + ou − */}
                 <TouchableOpacity
                   style={styles.topicHeader}
                   onPress={() => toggleTopico(topico.id)}
@@ -149,11 +164,14 @@ export default function EducacaoScreen() {
                   <Text style={styles.chevron}>{aberto ? '−' : '+'}</Text>
                 </TouchableOpacity>
 
+                {/* Conteúdo expandido: só aparece quando "aberto" é verdadeiro */}
                 {aberto && (
                   <View style={styles.topicBody}>
+                    {/* Explicação do tópico */}
                     <Text style={styles.label}>O que é</Text>
                     <Text style={styles.bodyText}>{topico.oQueE}</Text>
 
+                    {/* Lista com os primeiros passos recomendados */}
                     <Text style={[styles.label, styles.stepsLabel]}>
                       Primeiros passos
                     </Text>
@@ -173,6 +191,7 @@ export default function EducacaoScreen() {
   );
 }
 
+// Estilos visuais desta página (fundo, botão voltar, cartões, textos e espaçamentos)
 const styles = StyleSheet.create({
   container: {
     flex: 1,

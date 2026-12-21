@@ -1,3 +1,4 @@
+// Importação do React, componentes visuais, navegação, tema e estilos partilhados das listas
 import React, { useState } from 'react';
 import {
   Text,
@@ -13,6 +14,7 @@ import type { ColorRole } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { createListPageStyles } from '@/styles/list-pages';
 
+// Estrutura de cada conteúdo guardado nos favoritos (id, categoria, título, tipo, emoji e cor)
 interface FavoritoItem {
   id: number;
   categoria: string;
@@ -22,6 +24,7 @@ interface FavoritoItem {
   colorRole: ColorRole;
 }
 
+// Lista inicial de conteúdos favoritos mostrados quando a página abre
 const FAVORITOS_INICIAIS: FavoritoItem[] = [
   {
     id: 1,
@@ -57,17 +60,21 @@ const FAVORITOS_INICIAIS: FavoritoItem[] = [
   },
 ];
 
+// Lista de botões de filtro por categoria
 const FILTROS = ['Todos', 'Educação', 'Saúde', 'Apoios', 'Cidadania'];
 
+// Página de Favoritos: permite pesquisar, filtrar por categoria e remover conteúdos guardados
 export default function FavoritosScreen() {
   const router = useRouter();
   const colors = useTheme();
   const styles = createListPageStyles(colors);
 
+  // Estados para a lista atual de favoritos, o filtro selecionado e o texto pesquisado
   const [favoritos, setFavoritos] = useState<FavoritoItem[]>(FAVORITOS_INICIAIS);
   const [filtroAtivo, setFiltroAtivo] = useState('Todos');
   const [pesquisa, setPesquisa] = useState('');
 
+  // Cores principais e cores suaves de fundo para cada categoria
   const roleColors: Record<ColorRole, string> = {
     primary: colors.primary,
     secondary: colors.secondary,
@@ -82,8 +89,10 @@ export default function FavoritosScreen() {
     info: colors.infoSurface,
   };
 
+  // Prepara o texto pesquisado (sem espaços nas pontas e em minúsculas)
   const termo = pesquisa.trim().toLowerCase();
 
+  // Filtra os favoritos combinando a pesquisa de texto com a categoria selecionada
   const itensFiltrados = favoritos.filter((item) => {
     const correspondePesquisa =
       termo === '' ||
@@ -98,27 +107,31 @@ export default function FavoritosScreen() {
     return correspondePesquisa && correspondeFiltro;
   });
 
+  // Remove um conteúdo dos favoritos usando o seu id
   const removerFavorito = (id: number) => {
     setFavoritos((anteriores) => anteriores.filter((item) => item.id !== id));
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      {/* Área principal com scroll vertical */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
+        {/* Cabeçalho com o logótipo da aplicação */}
         <AppHeader />
 
+        {/* Título e subtítulo da página */}
         <Text style={styles.pageTitle}>Favoritos</Text>
 
         <Text style={styles.pageSubtitle}>
           Os teus conteúdos guardados, sempre à mão.
         </Text>
 
-        {/* Pesquisa */}
+        {/* Barra de pesquisa: lupa, campo de texto e botão "✕" para limpar quando há texto */}
         <View style={styles.searchBar}>
           <Text style={styles.searchIcon}>🔍</Text>
 
@@ -141,7 +154,7 @@ export default function FavoritosScreen() {
           )}
         </View>
 
-        {/* Filtros */}
+        {/* Lista horizontal de filtros por categoria */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -167,7 +180,7 @@ export default function FavoritosScreen() {
           })}
         </ScrollView>
 
-        {/* Lista */}
+        {/* Cabeçalho da lista: título e contagem de conteúdos encontrados */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Os meus favoritos</Text>
 
@@ -177,6 +190,7 @@ export default function FavoritosScreen() {
           </Text>
         </View>
 
+        {/* Se houver resultados, mostra os cartões; caso contrário, mostra uma mensagem de lista vazia */}
         {itensFiltrados.length > 0 ? (
           itensFiltrados.map((item) => (
             <TouchableOpacity
@@ -184,6 +198,7 @@ export default function FavoritosScreen() {
               style={styles.card}
               activeOpacity={0.85}
             >
+              {/* Caixa colorida com o emoji do conteúdo */}
               <View
                 style={[
                   styles.cardIconBox,
@@ -193,6 +208,7 @@ export default function FavoritosScreen() {
                 <Text style={styles.cardIconEmoji}>{item.icone}</Text>
               </View>
 
+              {/* Zona central do cartão: categoria, título e tipo de guia */}
               <View style={styles.cardBody}>
                 <Text
                   style={[
@@ -208,6 +224,7 @@ export default function FavoritosScreen() {
                 <Text style={styles.cardTipo}>{item.tipo}</Text>
               </View>
 
+              {/* Zona direita do cartão: botão de marcador para remover e seta indicativa */}
               <View style={styles.cardRight}>
                 <TouchableOpacity
                   onPress={(e) => {
@@ -225,6 +242,7 @@ export default function FavoritosScreen() {
             </TouchableOpacity>
           ))
         ) : (
+          // Mensagem apresentada quando não há favoritos guardados ou a pesquisa não encontra nada
           <View
             style={{
               alignItems: 'center',
@@ -264,6 +282,7 @@ export default function FavoritosScreen() {
           </View>
         )}
 
+        {/* Nota explicativa no fundo da lista */}
         <Text style={styles.footerNote}>
           Toca no marcador para remover um conteúdo dos favoritos.
         </Text>
@@ -271,7 +290,7 @@ export default function FavoritosScreen() {
         <View style={{ height: 24 }} />
       </ScrollView>
 
-      {/* Navegação inferior */}
+      {/* Navegação inferior fixa com os 4 separadores da aplicação (Favoritos ativo) */}
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.navItem}
