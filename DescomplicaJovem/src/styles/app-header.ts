@@ -16,23 +16,10 @@ export const createAppHeaderStyles = (colors: ThemeColors) =>
       alignItems: 'center',
       gap: 9,
     },
-    mark: {
-      width: 38,
-      height: 38,
-      borderRadius: 11,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.primarySurface,
-    },
-    markText: {
-      color: colors.primary,
-      fontSize: 20,
-      fontWeight: '900',
-    },
-    plus: {
-      fontSize: 12,
-      fontWeight: '900',
-      lineHeight: 16,
+    logo: {
+      width: 40,
+      height: 40,
+      borderRadius: 10,
     },
     wordmark: {
       color: colors.text,

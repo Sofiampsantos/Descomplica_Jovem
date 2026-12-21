@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { useTheme } from '@/hooks/use-theme';
 import { createAppHeaderStyles } from '@/styles/app-header';
 
@@ -9,9 +9,11 @@ export function AppHeader() {
   return (
     <View style={styles.container}>
       <View accessible accessibilityRole="image" accessibilityLabel="Descomplica" style={styles.brand}>
-        <View style={styles.mark}>
-          <Text style={styles.markText}>D<Text style={styles.plus}>+</Text></Text>
-        </View>
+        <Image
+          source={require('@/assets/images/logo.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
         <Text style={styles.wordmark}>descomplica</Text>
       </View>
       <View style={styles.locale}>

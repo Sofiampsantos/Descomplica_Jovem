@@ -178,7 +178,7 @@ export default function TarefasScreen() {
           <Text style={styles.navIcon}>🏠</Text>
           <Text style={styles.navLabel}>Início</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas')}>
+        <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/categorias')}>
           <Text style={styles.navIcon}>⊞</Text>
           <Text style={styles.navLabel}>Categorias</Text>
         </TouchableOpacity>

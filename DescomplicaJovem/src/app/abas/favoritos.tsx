@@ -302,7 +302,7 @@ export default function FavoritosScreen() {
 
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push('/abas')}
+          onPress={() => router.push('/abas/categorias')}
         >
           <Text style={styles.navIcon}>⊞</Text>
           <Text style={styles.navLabel}>Categorias</Text>

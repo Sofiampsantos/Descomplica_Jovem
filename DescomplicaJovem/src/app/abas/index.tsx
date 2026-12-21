@@ -156,7 +156,7 @@ export default function HomeScreen() {
           <Text style={[styles.navLabel, styles.navLabelActive]}>Início</Text>
         </TouchableOpacity>
         {/* Botão Categorias */}
-        <TouchableOpacity style={styles.navItem}>
+        <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/categorias')}>
           <Text style={styles.navIcon}>⊞</Text>
           <Text style={styles.navLabel}>Categorias</Text>
         </TouchableOpacity>
