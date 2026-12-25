@@ -1,6 +1,7 @@
-// Importação da navegação em pilha (Stack), barra de estado e tema da app
+// Importação da navegação em pilha (Stack), barra de estado, tema e contexto de autenticação
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { AuthProvider } from '@/context/auth-context';
 import { useTheme } from '@/hooks/use-theme';
 
 // Layout raiz da aplicação: envolve todas as páginas e define o estilo base
@@ -9,7 +10,7 @@ export default function RootLayout() {
   const colors = useTheme();
 
   return (
-    <>
+    <AuthProvider>
       {/* Barra de estado do telemóvel (hora, bateria, rede) */}
       <StatusBar />
 
@@ -20,6 +21,6 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       />
-    </>
+    </AuthProvider>
   );
 }
