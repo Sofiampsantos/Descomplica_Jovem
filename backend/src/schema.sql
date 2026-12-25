@@ -1,10 +1,25 @@
--- Esquema inicial da base de dados Descomplica Jovem (PostgreSQL / Neon)
+-- Esquema da base de dados Descomplica Jovem (PostgreSQL / Neon) em pt-PT
 -- Podes executar este ficheiro diretamente no DBeaver ou através do script init-db.
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE IF NOT EXISTS utilizadores (
   id SERIAL PRIMARY KEY,
-  name VARCHAR(120) NOT NULL,
+  nome VARCHAR(120) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
-  password_hash TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  palavra_passe_hash TEXT NOT NULL,
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS tarefas (
+  id SERIAL PRIMARY KEY,
+  utilizador_id INTEGER NOT NULL REFERENCES utilizadores(id) ON DELETE CASCADE,
+  titulo VARCHAR(160) NOT NULL,
+  descricao TEXT NOT NULL DEFAULT '',
+  categoria VARCHAR(40) NOT NULL DEFAULT 'Geral',
+  data_limite DATE,
+  estado VARCHAR(20) NOT NULL DEFAULT 'Pendente'
+    CHECK (estado IN ('Pendente', 'Em curso', 'Concluída')),
+  criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_tarefas_utilizador_id ON tarefas(utilizador_id);

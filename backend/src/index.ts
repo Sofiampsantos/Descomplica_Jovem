@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { checkDatabaseConnection } from "./db";
 import authRouter from "./routes/auth";
+import tasksRouter from "./routes/tasks";
 
 dotenv.config();
 
@@ -12,6 +13,8 @@ app.use(express.json());
 
 // Rotas de autenticação (/auth/register, /auth/login, /auth/me)
 app.use("/auth", authRouter);
+// Rotas CRUD de tarefas (/tasks)
+app.use("/tasks", tasksRouter);
 
 app.get("/", (_req, res) => {
   res.json({ message: "API Descomplica Jovem a funcionar" });

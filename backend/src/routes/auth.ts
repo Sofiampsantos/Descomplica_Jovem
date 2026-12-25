@@ -63,7 +63,7 @@ router.post("/register", async (req, res: Response) => {
 
   try {
     // 1. Verificar se o email já está registado
-    const existing = await pool.query("SELECT id FROM users WHERE email = $1", [email]);
+    const existing = await pool.query("SELECT id FROM utilizadores WHERE email = $1", [email]);
     if (existing.rowCount && existing.rowCount > 0) {
       res.status(409).json({ error: "Este email já está registado." });
       return;
@@ -74,9 +74,9 @@ router.post("/register", async (req, res: Response) => {
 
     // 3. Guardar o utilizador na base de dados
     const result = await pool.query(
-      `INSERT INTO users (name, email, password_hash)
+      `INSERT INTO utilizadores (nome, email, palavra_passe_hash)
        VALUES ($1, $2, $3)
-       RETURNING id, name, email, created_at`,
+       RETURNING id, nome AS name, email, criado_em AS created_at`,
       [name, email, passwordHash]
     );
 
@@ -102,8 +102,8 @@ router.post("/login", async (req, res: Response) => {
 
   try {
     const result = await pool.query(
-      `SELECT id, name, email, password_hash, created_at
-       FROM users
+      `SELECT id, nome AS name, email, palavra_passe_hash, criado_em AS created_at
+       FROM utilizadores
        WHERE email = $1`,
       [email]
     );
@@ -115,7 +115,7 @@ router.post("/login", async (req, res: Response) => {
     }
 
     // Comparar a palavra-passe escrita com o hash guardado na base de dados
-    const passwordMatches = await bcrypt.compare(password, userRow.password_hash);
+    const passwordMatches = await bcrypt.compare(password, userRow.palavra_passe_hash);
     if (!passwordMatches) {
       res.status(401).json({ error: "Email ou palavra-passe incorretos." });
       return;
@@ -140,8 +140,8 @@ router.post("/login", async (req, res: Response) => {
 router.get("/me", requireAuth, async (req: AuthRequest, res: Response) => {
   try {
     const result = await pool.query(
-      `SELECT id, name, email, created_at
-       FROM users
+      `SELECT id, nome AS name, email, criado_em AS created_at
+       FROM utilizadores
        WHERE id = $1`,
       [req.userId]
     );

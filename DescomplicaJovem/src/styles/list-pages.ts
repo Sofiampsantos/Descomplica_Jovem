@@ -397,4 +397,179 @@ export const createListPageStyles = (colors: ThemeColors) =>
       fontWeight: '700' 
     },
 
+    errorBanner: {
+      backgroundColor: colors.dangerSurface,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.danger,
+      padding: 12,
+      marginBottom: 16,
+    },
+
+    errorBannerText: {
+      color: colors.danger,
+      fontSize: 13,
+      fontWeight: '600',
+      lineHeight: 18,
+    },
+
+    tarefaMetaRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: 6,
+      marginBottom: 6,
+    },
+
+    statusBadge: {
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 10,
+    },
+
+    statusBadgeText: {
+      fontSize: 10,
+      fontWeight: '700',
+    },
+
+    tarefaDesc: {
+      fontSize: 13,
+      color: colors.textSecondary,
+      lineHeight: 18,
+      marginTop: 4,
+    },
+
+    tarefaDate: {
+      fontSize: 12,
+      color: colors.textMuted,
+      marginTop: 6,
+      fontWeight: '500',
+    },
+
+    tarefaActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginTop: 10,
+      paddingTop: 10,
+      borderTopWidth: 1,
+      borderTopColor: colors.divider,
+    },
+
+    actionChip: {
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+      borderRadius: 8,
+      backgroundColor: colors.surfaceMuted,
+    },
+
+    actionChipText: {
+      fontSize: 12,
+      fontWeight: '600',
+      color: colors.textSecondary,
+    },
+
+    actionChipDanger: {
+      backgroundColor: colors.dangerSurface,
+    },
+
+    actionChipDangerText: {
+      color: colors.danger,
+    },
+
+    modalFieldLabel: {
+      fontSize: 13,
+      fontWeight: '600',
+      color: colors.text,
+      marginBottom: 6,
+    },
+
+    modalTextInput: {
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 11,
+      fontSize: 15,
+      color: colors.text,
+      marginBottom: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+
+    modalChipsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+      marginBottom: 14,
+    },
+
+    modalChip: {
+      paddingHorizontal: 12,
+      paddingVertical: 7,
+      borderRadius: 16,
+      backgroundColor: colors.surfaceMuted,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+
+    modalChipActive: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+
+    modalChipText: {
+      fontSize: 12,
+      fontWeight: '600',
+      color: colors.textSecondary,
+    },
+
+    modalChipTextActive: {
+      color: colors.onPrimary,
+    },
+
+    modalBtnRow: {
+      flexDirection: 'row',
+      gap: 10,
+      marginTop: 4,
+    },
+
+    modalSecondaryBtn: {
+      flex: 1,
+      backgroundColor: colors.surfaceMuted,
+      borderRadius: 14,
+      paddingVertical: 15,
+      alignItems: 'center',
+    },
+
+    modalSecondaryBtnText: {
+      color: colors.textSecondary,
+      fontSize: 15,
+      fontWeight: '700',
+    },
+
+    emptyState: {
+      alignItems: 'center',
+      paddingVertical: 36,
+      paddingHorizontal: 20,
+    },
+
+    emptyStateEmoji: {
+      fontSize: 34,
+      marginBottom: 10,
+    },
+
+    emptyStateTitle: {
+      fontSize: 16,
+      fontWeight: '700',
+      color: colors.text,
+      textAlign: 'center',
+      marginBottom: 4,
+    },
+
+    emptyStateDesc: {
+      fontSize: 13,
+      color: colors.textSecondary,
+      textAlign: 'center',
+    },
+
   });
