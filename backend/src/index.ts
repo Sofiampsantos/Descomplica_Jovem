@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { checkDatabaseConnection } from "./db";
 import authRouter from "./routes/auth";
 import tasksRouter from "./routes/tasks";
+import favoritesRouter from "./routes/favorites";
 
 dotenv.config();
 
@@ -15,6 +16,8 @@ app.use(express.json());
 app.use("/auth", authRouter);
 // Rotas CRUD de tarefas (/tasks)
 app.use("/tasks", tasksRouter);
+// Rotas de favoritos (/favorites)
+app.use("/favorites", favoritesRouter);
 
 app.get("/", (_req, res) => {
   res.json({ message: "API Descomplica Jovem a funcionar" });

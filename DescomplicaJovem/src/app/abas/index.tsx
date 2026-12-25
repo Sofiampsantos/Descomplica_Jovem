@@ -1,5 +1,5 @@
 // Importação do React, componentes visuais do React Native, navegação e estilos da página inicial
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Text,
   View,
@@ -10,18 +10,79 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AppHeader } from '@/components/app-header';
+import { useAuth } from '@/context/auth-context';
 import { useTheme } from '@/hooks/use-theme';
+import {
+  addFavoriteRequest,
+  deleteFavoriteRequest,
+  getFavoritesRequest,
+} from '@/services/api';
 import { createHomeStyles } from '@/styles/home';
+
+const FEATURED_FAVORITE = {
+  item_id: 'guia-chave-movel-digital',
+  categoria: 'CIDADANIA',
+  titulo: 'Ativa a tua Chave Móvel Digital',
+  tipo: 'Guia passo a passo',
+  icone: '📱',
+  cor_papel: 'info' as const,
+  rota: '/abas/cidadania',
+};
 
 // Ecrã principal da aplicação (Início): mostra pesquisa, categorias, guia em destaque e barra inferior
 export default function HomeScreen() {
   // Ferramenta para mudar de ecrã, cores do tema atual e estilos desta página
   const router = useRouter();
+  const { token } = useAuth();
   const colors = useTheme();
   const styles = createHomeStyles(colors);
 
   // Estado que guarda o texto escrito na barra de pesquisa
   const [search, setSearch] = useState('');
+  const [featuredFavId, setFeaturedFavId] = useState<number | null>(null);
+  const [togglingFav, setTogglingFav] = useState(false);
+
+  // Verifica se o guia em destaque já está guardado nos favoritos do utilizador
+  useEffect(() => {
+    let active = true;
+    async function loadFeaturedFavorite() {
+      if (!token) {
+        if (active) setFeaturedFavId(null);
+        return;
+      }
+      try {
+        const { favorites } = await getFavoritesRequest(token);
+        const match = favorites.find((f) => f.item_id === FEATURED_FAVORITE.item_id);
+        if (active) setFeaturedFavId(match ? match.id : null);
+      } catch {
+        // Silencioso no ecrã inicial caso o servidor esteja offline
+      }
+    }
+    loadFeaturedFavorite();
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  const toggleFeaturedFavorite = async () => {
+    if (!token) {
+      router.push('/login');
+      return;
+    }
+    if (togglingFav) return;
+    setTogglingFav(true);
+    try {
+      if (featuredFavId !== null) {
+        await deleteFavoriteRequest(token, featuredFavId);
+        setFeaturedFavId(null);
+      } else {
+        const { favorite } = await addFavoriteRequest(token, FEATURED_FAVORITE);
+        setFeaturedFavId(favorite.id);
+      }
+    } finally {
+      setTogglingFav(false);
+    }
+  };
 
   return (
     // SafeAreaView garante que o conteúdo não fica por baixo da barra de estado/câmara do telemóvel
@@ -125,8 +186,18 @@ export default function HomeScreen() {
             <Text style={styles.featuredBadgeText}>GUIA PASSO A PASSO</Text>
           </TouchableOpacity>
           {/* Botão de marcador no canto superior direito */}
-          <TouchableOpacity style={styles.bookmarkBtn} activeOpacity={0.8}>
-            <Text style={styles.bookmarkIcon}>🔖</Text>
+          <TouchableOpacity
+            style={styles.bookmarkBtn}
+            activeOpacity={0.8}
+            onPress={toggleFeaturedFavorite}
+            disabled={togglingFav}
+            accessibilityLabel={
+              featuredFavId !== null ? 'Remover dos favoritos' : 'Guardar nos favoritos'
+            }
+          >
+            <Text style={[styles.bookmarkIcon, { opacity: featuredFavId !== null ? 1 : 0.55 }]}>
+              {featuredFavId !== null ? '★' : '🔖'}
+            </Text>
           </TouchableOpacity>
 
           {/* Título e descrição do guia em destaque */}
@@ -155,10 +226,10 @@ export default function HomeScreen() {
           <Text style={[styles.navIcon, styles.navIconActive]}>🏠</Text>
           <Text style={[styles.navLabel, styles.navLabelActive]}>Início</Text>
         </TouchableOpacity>
-        {/* Botão Categorias */}
-        <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/categorias')}>
-          <Text style={styles.navIcon}>⊞</Text>
-          <Text style={styles.navLabel}>Categorias</Text>
+        {/* Botão Questionários */}
+        <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/questionarios')}>
+          <Text style={styles.navIcon}>❓</Text>
+          <Text style={styles.navLabel}>Questionários</Text>
         </TouchableOpacity>
         {/* Botão Favoritos: navega para /abas/favoritos */}
         <TouchableOpacity style={styles.navItem} onPress={() => router.push('/abas/favoritos')}>

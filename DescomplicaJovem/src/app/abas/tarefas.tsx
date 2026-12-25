@@ -457,10 +457,10 @@ export default function TarefasScreen() {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push('/abas/categorias')}
+          onPress={() => router.push('/abas/questionarios')}
         >
-          <Text style={styles.navIcon}>⊞</Text>
-          <Text style={styles.navLabel}>Categorias</Text>
+          <Text style={styles.navIcon}>❓</Text>
+          <Text style={styles.navLabel}>Questionários</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.navItem}

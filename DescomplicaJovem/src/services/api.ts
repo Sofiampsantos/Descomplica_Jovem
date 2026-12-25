@@ -145,3 +145,58 @@ export function deleteTaskRequest(token: string, taskId: number) {
     },
   });
 }
+
+// ── FAVORITOS ───────────────────────────────────────────────────────────────
+
+export type FavoriteColorRole = 'primary' | 'secondary' | 'success' | 'info';
+
+export interface Favorite {
+  id: number;
+  user_id: number;
+  item_id: string;
+  categoria: string;
+  titulo: string;
+  tipo: string;
+  icone: string;
+  colorRole: FavoriteColorRole;
+  rota: string;
+  created_at: string;
+}
+
+export interface FavoritePayload {
+  item_id: string;
+  categoria: string;
+  titulo: string;
+  tipo: string;
+  icone: string;
+  cor_papel: FavoriteColorRole;
+  rota: string;
+}
+
+export function getFavoritesRequest(token: string) {
+  return request<{ favorites: Favorite[] }>('/favorites', {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+}
+
+export function addFavoriteRequest(token: string, payload: FavoritePayload) {
+  return request<{ favorite: Favorite }>('/favorites', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteFavoriteRequest(token: string, favoriteId: number) {
+  return request<{ deletedId: number }>(`/favorites/${favoriteId}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+}

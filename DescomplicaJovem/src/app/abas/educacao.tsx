@@ -1,5 +1,5 @@
 // Importação do React, componentes visuais, navegação e cabeçalho da aplicação
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -8,8 +8,14 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { AppHeader } from '@/components/app-header';
+import { useAuth } from '@/context/auth-context';
+import {
+  addFavoriteRequest,
+  deleteFavoriteRequest,
+  getFavoritesRequest,
+} from '@/services/api';
 
 // Estrutura de cada tópico de Educação (id, título, resumo, explicação e lista de passos)
 interface TopicoEducacao {
@@ -111,15 +117,77 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
 // Página de Educação: mostra uma lista de tópicos em acordeão (abrem e fecham ao tocar)
 export default function EducacaoScreen() {
   const router = useRouter();
+  const { token } = useAuth();
 
   // Estado que guarda o id do tópico atualmente aberto (começa com o primeiro aberto; null significa todos fechados)
   const [topicoSelecionadoId, setTopicoSelecionadoId] = useState<string | null>(
     TOPICOS_EDUCACAO[0].id
   );
+  // Mapa { item_id: id_na_bd } dos tópicos já guardados nos favoritos
+  const [favoritosMap, setFavoritosMap] = useState<Record<string, number>>({});
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  const carregarFavoritos = useCallback(async () => {
+    if (!token) {
+      setFavoritosMap({});
+      return;
+    }
+    try {
+      const { favorites } = await getFavoritesRequest(token);
+      const map: Record<string, number> = {};
+      for (const fav of favorites) {
+        map[fav.item_id] = fav.id;
+      }
+      setFavoritosMap(map);
+    } catch {
+      // Silencioso caso o servidor esteja offline
+    }
+  }, [token]);
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarFavoritos();
+    }, [carregarFavoritos])
+  );
 
   // Função que abre o tópico clicado ou fecha-o se já estiver aberto
   const toggleTopico = (id: string) => {
     setTopicoSelecionadoId((atual) => (atual === id ? null : id));
+  };
+
+  // Guarda ou remove um tópico dos favoritos na base de dados
+  const toggleFavorito = async (topico: TopicoEducacao) => {
+    if (!token) {
+      router.push('/login');
+      return;
+    }
+    const itemId = `educacao-${topico.id}`;
+    if (togglingId === itemId) return;
+    setTogglingId(itemId);
+    try {
+      const existingFavId = favoritosMap[itemId];
+      if (existingFavId !== undefined) {
+        await deleteFavoriteRequest(token, existingFavId);
+        setFavoritosMap((prev) => {
+          const next = { ...prev };
+          delete next[itemId];
+          return next;
+        });
+      } else {
+        const { favorite } = await addFavoriteRequest(token, {
+          item_id: itemId,
+          categoria: 'EDUCAÇÃO',
+          titulo: topico.titulo,
+          tipo: 'Guia informativo',
+          icone: '🎓',
+          cor_papel: 'primary',
+          rota: '/abas/educacao',
+        });
+        setFavoritosMap((prev) => ({ ...prev, [itemId]: favorite.id }));
+      }
+    } finally {
+      setTogglingId(null);
+    }
   };
 
   return (
@@ -145,10 +213,12 @@ export default function EducacaoScreen() {
           {TOPICOS_EDUCACAO.map((topico, index) => {
             // Verifica se este cartão é o que está aberto neste momento
             const aberto = topicoSelecionadoId === topico.id;
+            const itemId = `educacao-${topico.id}`;
+            const guardado = favoritosMap[itemId] !== undefined;
 
             return (
               <View key={topico.id} style={styles.topicCard}>
-                {/* Cabeçalho clicável do cartão: número (01, 02...), título, resumo e sinal + ou − */}
+                {/* Cabeçalho clicável do cartão: número (01, 02...), título, resumo, favorito e sinal + ou − */}
                 <TouchableOpacity
                   style={styles.topicHeader}
                   onPress={() => toggleTopico(topico.id)}
@@ -161,7 +231,26 @@ export default function EducacaoScreen() {
                       <Text style={styles.topicResumo}>{topico.resumo}</Text>
                     </View>
                   </View>
-                  <Text style={styles.chevron}>{aberto ? '−' : '+'}</Text>
+                  <View style={styles.headerActions}>
+                    <TouchableOpacity
+                      onPress={(e) => {
+                        e.stopPropagation();
+                        toggleFavorito(topico);
+                      }}
+                      disabled={togglingId === itemId}
+                      style={styles.favButton}
+                      accessibilityLabel={
+                        guardado
+                          ? `Remover ${topico.titulo} dos favoritos`
+                          : `Guardar ${topico.titulo} nos favoritos`
+                      }
+                    >
+                      <Text style={[styles.favIcon, { opacity: guardado ? 1 : 0.45 }]}>
+                        {guardado ? '★' : '🔖'}
+                      </Text>
+                    </TouchableOpacity>
+                    <Text style={styles.chevron}>{aberto ? '−' : '+'}</Text>
+                  </View>
                 </TouchableOpacity>
 
                 {/* Conteúdo expandido: só aparece quando "aberto" é verdadeiro */}
@@ -269,6 +358,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#666',
     marginTop: 2,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  favButton: {
+    padding: 4,
+  },
+  favIcon: {
+    fontSize: 18,
   },
   chevron: {
     fontSize: 22,
