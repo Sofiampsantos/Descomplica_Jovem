@@ -270,7 +270,7 @@ export default function TarefasScreen() {
         {/* ── PROGRESSO ────────────────────────────────────────── */}
         <View style={styles.progressCard}>
           <View style={styles.progressTop}>
-            <Text style={styles.progressLabel}>Seu progresso</Text>
+            <Text style={styles.progressLabel}>O teu progresso</Text>
             <Text style={styles.progressPct}>{progresso}%</Text>
           </View>
           <Text style={styles.progressDesc}>
@@ -315,7 +315,7 @@ export default function TarefasScreen() {
 
         {/* ── LISTA DE TAREFAS ─────────────────────────────────── */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Sua lista</Text>
+          <Text style={styles.sectionTitle}>A tua lista</Text>
           <Text style={styles.sectionCount}>
             {pendentes + emCurso} por concluir
           </Text>

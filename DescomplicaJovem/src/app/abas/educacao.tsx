@@ -1,6 +1,7 @@
 // Importação do React, componentes visuais, navegação e cabeçalho da aplicação
 import React, { useCallback, useState } from 'react';
 import {
+  Linking,
   StyleSheet,
   Text,
   View,
@@ -17,13 +18,16 @@ import {
   getFavoritesRequest,
 } from '@/services/api';
 
-// Estrutura de cada tópico de Educação (id, título, resumo, explicação e lista de passos)
+// Estrutura de cada tópico de Educação (id, título, resumo, explicação, passos, local e ligação oficial)
 interface TopicoEducacao {
   id: string;
   titulo: string;
   resumo: string;
   oQueE: string;
   passosIniciais: string[];
+  ondeTratar?: string;
+  linkOficial?: string;
+  linkLabel?: string;
 }
 
 // Lista fixa com os 7 tópicos apresentados nesta página
@@ -39,6 +43,9 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Acompanhar os prazos e fases do Concurso Nacional de Acesso (CNA) ou concursos locais.',
       'Confirmar a nota de candidatura e prioridades de opção.',
     ],
+    ondeTratar: 'DGES (online)',
+    linkOficial: 'https://www.dges.gov.pt/guias/indarea.asp?area=48',
+    linkLabel: 'Aceder ao guia da DGES',
   },
   {
     id: 'bolsa-dges',
@@ -51,6 +58,9 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Submeter a candidatura online na plataforma da DGES dentro do prazo.',
       'Acompanhar o pedido e responder a eventuais notificações ou pedidos de documentos.',
     ],
+    ondeTratar: 'DGES (online)',
+    linkOficial: 'https://www.dges.gov.pt/bolsaincentivo/Account/Login',
+    linkLabel: 'Aceder à bolsa da DGES',
   },
   {
     id: 'ficha-enes',
@@ -63,6 +73,7 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Confirmar se todas as provas de ingresso e classificações estão corretas.',
       'Guardar o código/dados da ficha para usar na candidatura online.',
     ],
+    ondeTratar: 'Escola',
   },
   {
     id: 'maiores-23',
@@ -75,10 +86,11 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Consultar os prazos e provas específicas definidas por cada instituição de ensino superior.',
       'Preparar o currículo, entrevista e provas exigidas pela instituição.',
     ],
+    ondeTratar: 'Consultar no site da universidade pretendida',
   },
   {
     id: 'exame-nacional',
-    titulo: 'Exame nacional',
+    titulo: 'Exames nacionais',
     resumo: 'Provas de conclusão do secundário e provas de ingresso.',
     oQueE:
       'Avaliações externas a nível nacional que servem para conclusão de disciplina (quando aplicável) e como prova de ingresso.',
@@ -87,6 +99,9 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Fazer a inscrição no prazo definido e verificar a disciplina e fase.',
       'Levar documento de identificação e material permitido no dia da prova.',
     ],
+    ondeTratar: 'Eduqa / escola',
+    linkOficial: 'https://eduqa.pt/provas-e-exames/',
+    linkLabel: 'Consultar provas e exames',
   },
   {
     id: 'cet',
@@ -99,6 +114,9 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Analisar o plano curricular e a componente de formação em contexto de trabalho (estágio).',
       'Consultar as condições de acesso e eventuais créditos para cursos superiores.',
     ],
+    ondeTratar: 'IEFP (online)',
+    linkOficial: 'https://iefp.pt/cursos-de-especializacao-tecnologica',
+    linkLabel: 'Cursos de especialização tecnológica - IEFP',
   },
   {
     id: 'acessos',
@@ -111,6 +129,7 @@ const TOPICOS_EDUCACAO: TopicoEducacao[] = [
       'Confirmar os documentos comprovativos exigidos para cada via.',
       'Comparar prazos e critérios de seriação antes de te candidatares.',
     ],
+    ondeTratar: 'Consultar no site da universidade pretendida',
   },
 ];
 
@@ -269,6 +288,29 @@ export default function EducacaoScreen() {
                         • {passo}
                       </Text>
                     ))}
+
+                    {/* Local onde tratar */}
+                    {topico.ondeTratar && (
+                      <>
+                        <Text style={[styles.label, styles.stepsLabel]}>
+                          Onde tratar
+                        </Text>
+                        <Text style={styles.bodyText}>{topico.ondeTratar}</Text>
+                      </>
+                    )}
+
+                    {/* Ligação oficial clicável */}
+                    {topico.linkOficial && (
+                      <TouchableOpacity
+                        style={styles.linkButton}
+                        onPress={() => Linking.openURL(topico.linkOficial!)}
+                        activeOpacity={0.8}
+                      >
+                        <Text style={styles.linkButtonText}>
+                          🔗 {topico.linkLabel ?? 'Abrir ligação oficial'}
+                        </Text>
+                      </TouchableOpacity>
+                    )}
                   </View>
                 )}
               </View>
@@ -403,5 +445,18 @@ const styles = StyleSheet.create({
     color: '#333',
     lineHeight: 20,
     marginBottom: 4,
+  },
+  linkButton: {
+    marginTop: 14,
+    backgroundColor: '#e3f2fd',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    alignSelf: 'flex-start',
+  },
+  linkButtonText: {
+    color: '#1565c0',
+    fontSize: 14,
+    fontWeight: '700',
   },
 });

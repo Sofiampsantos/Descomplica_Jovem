@@ -97,7 +97,7 @@ export default function HomeScreen() {
         <AppHeader />
 
         {/* ── SECÇÃO HERO (etiqueta superior e frase principal de boas-vindas) ─ */}
-        <Text style={styles.heroLabel}>SEU PRÓXIMO PASSO</Text>
+        <Text style={styles.heroLabel}>O TEU PRÓXIMO PASSO</Text>
         <Text style={styles.heroTitle}>A vida adulta,{'\n'}sem complicar.</Text>
 
         {/* ── BARRA DE PESQUISA (caixa de texto com lupa para pesquisar) ─ */}
@@ -105,7 +105,7 @@ export default function HomeScreen() {
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
             style={styles.searchInput}
-            placeholder="O que precisa de saber?"
+            placeholder="O que precisas de saber?"
             placeholderTextColor={colors.placeholder}
             value={search}
             onChangeText={setSearch}
@@ -201,8 +201,8 @@ export default function HomeScreen() {
           </TouchableOpacity>
 
           {/* Título e descrição do guia em destaque */}
-          <Text style={styles.featuredTitle}>Ative sua{'\n'}Chave Móvel Digital</Text>
-          <Text style={styles.featuredDesc}>O que ter em mãos e como fazer.</Text>
+          <Text style={styles.featuredTitle}>Ativa a tua{'\n'}Chave Móvel Digital</Text>
+          <Text style={styles.featuredDesc}>O que ter à mão e como fazer.</Text>
 
           {/* Botão que leva o utilizador para a página de Cidadania */}
           <TouchableOpacity
